@@ -1,0 +1,41 @@
+# Stage 1: Build Environment
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package files separately to leverage Docker layer caching
+COPY package.json package-lock.json* ./
+
+# Install ALL dependencies (including devDependencies) required for building
+RUN npm install
+
+# Copy the rest of the application source code
+COPY . .
+
+# Optional: if building TypeScript or bundling, run it here
+# RUN npm run build
+
+# Stage 2: Production Environment
+FROM node:20-alpine
+
+# Set node environment to production
+ENV NODE_ENV=production
+
+WORKDIR /app
+
+# Copy package files again and install ONLY production dependencies
+COPY package.json package-lock.json* ./
+RUN npm install --omit=dev && npm cache clean --force
+
+# Copy only the necessary files for runtime from the builder stage
+# (Assuming server.js is at root for this mock setup)
+COPY --from=builder /app/server.js ./server.js
+
+# Ensure standard user runs the app for security
+USER node
+
+# Expose standard port
+EXPOSE 3000
+
+# Start command
+CMD ["node", "server.js"]

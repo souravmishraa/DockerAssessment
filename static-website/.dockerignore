@@ -1,0 +1,9 @@
+.git
+.env
+.DS_Store
+Dockerfile
+*Dockerfile*
+dive-analysis
+node_modules
+package.json
+package-lock.json
