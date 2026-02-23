@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.git
+.env
+.DS_Store
+Dockerfile
+*Dockerfile*
+dive-analysis
+tests-results/
+playwright-report/
+test-results/
