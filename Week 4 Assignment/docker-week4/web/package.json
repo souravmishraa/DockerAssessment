@@ -1,0 +1,9 @@
+{
+    "name": "web",
+    "version": "1.0.0",
+    "description": "Web Service",
+    "scripts": {
+        "build": "mkdir -p dist && echo '<!DOCTYPE html><html><head><title>React App</title></head><body><h1>Hello World</h1></body></html>' > dist/index.html"
+    },
+    "dependencies": {}
+}
