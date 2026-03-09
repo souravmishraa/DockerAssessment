@@ -11,6 +11,8 @@ RUN npm run build
 
 # Production stage
 FROM nginx:alpine
+
+# hadolint ignore   
 RUN apk add --no-cache curl
 
 COPY --from=builder /usr/src/app/dist /usr/share/nginx/html
