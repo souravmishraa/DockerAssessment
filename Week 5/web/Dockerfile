@@ -12,8 +12,7 @@ RUN npm run build
 # Production stage
 FROM nginx:alpine
 
-# hadolint ignore   
-RUN apk add --no-cache curl
+RUN apk add --no-cache curl=8.5.0-r0
 
 COPY --from=builder /usr/src/app/dist /usr/share/nginx/html
 # COPY nginx.conf /etc/nginx/conf.d/default.conf
